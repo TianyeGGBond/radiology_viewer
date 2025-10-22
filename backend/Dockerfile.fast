@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install basic dependencies only
+RUN pip install --no-cache-dir fastapi uvicorn python-multipart
+
+# Copy code
+COPY ultra_simple.py .
+
+# Create upload directory
+RUN mkdir -p uploads
+
+EXPOSE 8000
+
+CMD ["python", "ultra_simple.py"]
